@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From $0 to $5M in Queensland corporate beef · Tom’s case study</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+  :root { --ink:#293C4E; --paper:#F7F5F1; --card:#FFFFFF; --line:#DAD6CC; --soft:#4B564F; --green:#294E3B; --green2:#294E3B; --tint:#F7F5F1; --assume:#8A4F0F; --warnbg:#FBF1E2; --warnline:#E5CBA4; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Inter Tight", Inter, Arial, sans-serif; background:var(--paper); color:var(--ink); line-height:1.4; }
+  header { background:var(--green); color:#F7F5F1; padding:22px 20px; }
+  header .in, main { max-width:1140px; margin:0 auto; }
+  header .tag { font-size:13px; letter-spacing:.08em; text-transform:uppercase; opacity:.85; margin:0 0 6px; }
+  header h1 { font-size:28px; margin:0 0 6px; font-weight:600; }
+  header p { margin:0; font-size:15px; opacity:.9; }
+  main { padding:24px 20px 48px; }
+  .grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px; align-items:start; }
+  @media (max-width:860px) { .grid { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:20px; }
+  h2 { font-size:14px; text-transform:uppercase; letter-spacing:.07em; color:var(--green); margin:0 0 14px; }
+  .field { margin:0 0 15px; }
+  .field label { display:flex; justify-content:space-between; font-size:15px; font-weight:600; gap:12px; }
+  .field output { font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .field input[type=range] { width:100%; accent-color:var(--green); margin:6px 0 2px; }
+  .hint { font-size:13px; color:var(--soft); margin:0; }
+  .hint.assume { color:var(--assume); }
+  .kpis { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .kpi { border:1px solid var(--line); border-radius:10px; padding:14px; background:var(--tint); }
+  .kpi .n { font-size:30px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--green); }
+  .kpi .l { font-size:14px; color:var(--soft); }
+  .frow { display:grid; grid-template-columns:170px 1fr 56px; align-items:center; gap:10px; margin:8px 0; font-size:14px; }
+  .fbar { height:22px; background:var(--green2); border-radius:5px; min-width:4px; }
+  .fnum { font-weight:700; text-align:right; font-variant-numeric:tabular-nums; }
+  .verdict { margin-top:12px; padding:12px 14px; border-radius:10px; background:var(--tint); border:1px solid #C7D9CE; font-size:15px; }
+  .verdict.warn { background:var(--warnbg); border-color:var(--warnline); }
+  .check { display:flex; gap:8px; align-items:center; font-size:15px; font-weight:600; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .meter { height:14px; background:#E4E0D6; border-radius:7px; overflow:hidden; margin-top:8px; }
+  .meter div { height:100%; background:var(--green2); }
+  .ask { margin:0; padding-left:20px; font-size:15px; }
+  .ask li { margin:0 0 6px; }
+  footer { font-size:13px; color:var(--soft); }
+  .tabs { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 18px; }
+  .tabs button, .presets button { font:inherit; font-size:15px; font-weight:600; padding:9px 16px; border-radius:999px; border:1px solid var(--green); background:#fff; color:var(--green); cursor:pointer; }
+  .tabs button[aria-selected=true] { background:var(--green); color:#F7F5F1; }
+  .tabs button:focus-visible, .presets button:focus-visible { outline:3px solid #B9822F; outline-offset:2px; }
+  .presets { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:0 0 16px; font-size:14px; color:var(--soft); }
+  .presets button { font-size:14px; padding:7px 14px; border-color:var(--line); color:var(--ink); }
+  [hidden] { display:none !important; }
+  .terms { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+  @media (max-width:860px) { .terms { grid-template-columns:1fr; } }
+  .term { border:1px solid var(--line); border-radius:12px; padding:16px; background:#fff; }
+  .term .k { font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--assume); }
+  .term h3 { margin:4px 0 6px; font-size:16px; color:var(--green); }
+  .term p { margin:0; font-size:14px; color:var(--soft); }
+  .wide h2 { font-size:14px; }
+  .lede { font-size:15px; color:var(--soft); margin:-6px 0 16px; }
+  .acct { display:grid; grid-template-columns:150px 110px minmax(0,1.1fr) minmax(0,1.6fr); gap:12px; align-items:center; padding:10px 0; border-top:1px solid var(--line); font-size:14px; }
+  .acct b { font-size:15px; }
+  .chip { display:inline-block; font-size:12px; font-weight:700; padding:3px 9px; border-radius:999px; background:var(--green); color:#F7F5F1; }
+  .chip.next { background:#DDE8E1; color:var(--green); }
+  .chip.sat { background:#F1E4CC; color:#6B3F0B; }
+  .chip.ref { background:#E4E0D6; color:var(--ink); }
+  .abar { height:14px; border-radius:7px; background:var(--green2); min-width:3px; }
+  .abar.none { background:repeating-linear-gradient(90deg,#CFCABD 0 6px,transparent 6px 12px); width:60px; }
+  .anum { font-size:13px; color:var(--soft); margin-top:3px; }
+  @media (max-width:860px) { .acct { grid-template-columns:1fr; gap:4px; } }
+  .routes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+  @media (max-width:860px) { .routes, .phases, .hilux { grid-template-columns:1fr !important; } }
+  .route { border:1px solid var(--line); border-radius:12px; padding:16px; background:var(--tint); }
+  .route h3 { margin:0 0 4px; font-size:17px; color:var(--green); }
+  .route .why { font-size:13px; color:var(--soft); margin:0 0 10px; }
+  .route ul { margin:0; padding-left:18px; font-size:14px; }
+  .route li { margin:0 0 5px; }
+  .phases { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; margin-top:6px; }
+  .phase { padding:14px; border-top:6px solid var(--green2); background:#fff; border-right:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .phase:first-child { border-left:1px solid var(--line); border-radius:0 0 0 12px; }
+  .phase:last-child { border-radius:0 0 12px 0; }
+  .phase:nth-child(2) { border-top-color:#3E8F66; } .phase:nth-child(3) { border-top-color:#1F4D36; } .phase:nth-child(4) { border-top-color:#B9822F; }
+  .phase .m { font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--soft); }
+  .phase h3 { margin:2px 0 8px; font-size:16px; }
+  .phase ul { margin:0; padding-left:18px; font-size:14px; }
+  .phase li { margin:0 0 5px; }
+  .hilux { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; }
+  .hl { border-radius:12px; background:var(--green); color:#F7F5F1; padding:14px; }
+  .hl .L { font-size:30px; font-weight:700; line-height:1; }
+  .hl h3 { margin:6px 0 6px; font-size:15px; }
+  .hl p { margin:0; font-size:13px; opacity:.92; }
+  .events { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  .ev { border:1px solid var(--line); border-radius:10px; padding:8px 12px; font-size:14px; background:#fff; }
+  .ev b { color:var(--green); }
+
+  html { scroll-behavior:smooth; }
+  @media (prefers-reduced-motion:reduce){ html { scroll-behavior:auto; } }
+  header.hero { padding:28px 24px 72px; }
+  header.hero .in { max-width:1140px; }
+  .topline { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:15px; color:#E3FDCB; margin-bottom:96px; }
+  header.hero h1 { font-size:clamp(40px,7vw,88px); line-height:1.02; letter-spacing:-0.02em; font-weight:500; margin:0 0 20px; max-width:14ch; }
+  header.hero p.lead { font-size:20px; max-width:52ch; color:#E3FDCB; opacity:1; }
+  nav.jump { position:sticky; top:0; z-index:5; background:#FFFFFF; border-bottom:1px solid var(--line); }
+  nav.jump .in { max-width:1140px; margin:0 auto; padding:10px 20px; display:flex; gap:6px 18px; flex-wrap:wrap; }
+  nav.jump a { font-size:14px; font-weight:600; color:var(--green); text-decoration:none; padding:4px 0; }
+  nav.jump a:hover, nav.jump a:focus-visible { text-decoration:underline; }
+  .chapter { margin:56px 0 18px; }
+  .chapter .num { font-size:14px; font-weight:600; color:var(--green); letter-spacing:.04em; }
+  .chapter h2 { font-size:clamp(28px,4vw,48px); line-height:1.08; letter-spacing:-0.02em; font-weight:500; text-transform:none; color:var(--green); margin:6px 0 0; max-width:22ch; }
+  .facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; }
+  @media (max-width:860px) { .facts, .versus { grid-template-columns:1fr !important; } }
+  .fact { border-top:2px solid var(--green); padding-top:16px; }
+  .fact h3 { margin:0 0 6px; font-size:24px; font-weight:500; color:var(--green); }
+  .fact .k { font-size:13px; font-weight:600; color:var(--green); margin-bottom:6px; }
+  .fact p { margin:0; font-size:16px; }
+  .bignum { font-size:clamp(56px,9vw,120px); line-height:1; font-weight:500; letter-spacing:-0.03em; color:var(--green); }
+  .so { display:flex; gap:16px; align-items:baseline; background:#E3FDCB; border-radius:10px; padding:18px 22px; margin-top:22px; font-size:18px; color:var(--green); }
+  .so b { flex-shrink:0; }
+  .versus { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  .darkcard { background:var(--green); color:#FFFFFF; border-radius:14px; padding:28px; margin-bottom:20px; }
+  .darkcard .bignum { color:#E3FDCB; }
+  .darkcard .fact { border-top-color:#E3FDCB; }
+  .darkcard .fact .k { color:#E3FDCB; }
+  .darkcard .fact p { color:#FFFFFF; }
+  .kpi { background:#F7F5F1; }
+  .card { border-radius:14px; }
+  .hl { border-radius:10px; }
+  .chip.sat { background:#CBE5F6; color:#293C4E; }
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+  <div class="topline"><span>Tom · Enterprise Sales Manager, Beef · Queensland</span><span>Candidate case study · 8 December 2026 · not a Halter document</span></div>
+  <h1>From $0 to $5M in Queensland corporate beef.</h1>
+  <p class="lead">My sales strategy for the first 12 months, and how I would execute it. This is my understanding from public information. Where the numbers are wrong, I’d like to be corrected.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="in">
+  <a href="#number">1 The number</a><a href="#buy">2 How corporates buy</a><a href="#first">3 Where I win first</a><a href="#engine">4 The sales engine</a><a href="#process">5 Sales process</a><a href="#gobig">6 Go big</a><a href="#year">7 Twelve months</a>
+</div></nav>
+<main>
+<div class="chapter" id="number"><div class="num">1 · The number</div><h2>$5M is about 44,000 head under collar.</h2></div>
+<section class="card"><div class="facts">
+  <div class="fact"><div class="bignum">44,000</div><h3>head at $114 a year</h3><p>$5M ÷ $114 = 43,860. Any discount means more headcount.</p></div>
+  <div class="fact"><div class="bignum">5–6</div><h3>large customers</h3><p>Each needs 7,000 to 9,000 collars. Pilots alone would take 20 to 30 customers.</p></div>
+  <div class="fact"><div class="bignum">1,000</div><h3>head in the one public pilot</h3><p>Champion Station collared about 1,000 of 5,000 cows in phase one. One case, and not a 10,000-head owner.</p></div>
+</div><div class="so"><b>So</b><span>Every pilot has to become a rollout inside the 12 months. I need big accounts that can start now.</span></div></section>
+<div class="chapter" id="buy"><div class="num">2 · How corporates buy</div><h2>Nobody buys 10,000 collars on day one. They pilot a block, then roll out.</h2></div>
+<section class="card"><div class="facts">
+  <div class="fact"><h3>They pilot first</h3><p>Champion Station’s first phase was about a fifth of its cows, with two more phases planned.</p></div>
+  <div class="fact"><h3>Two people decide</h3><p>The station manager runs it every day. The CEO or owner signs. Fund-owned groups add a board or investment committee.</p></div>
+  <div class="fact"><h3>They buy an outcome</h3><p>Less labour and mustering, more cattle on the same country. The collar is a yearly operating cost against those savings.</p></div>
+</div><div class="so"><b>So</b><span>My job is not to win pilots. It is to win pilots that are already agreed to roll out.</span></div></section>
+<div class="chapter" id="first"><div class="num">3 · Where I win first</div><h2>Start where towers already work. Sign the north for satellite.</h2></div>
+<section class="darkcard"><div class="versus">
+  <div class="fact"><div class="k">Champion Station, Blackall · towers work</div><div class="bignum">11</div><p>hectares per breeder. 5,000 breeders on 55,000 ha; two towers cover about 18,000 ha.</p></div>
+  <div class="fact"><div class="k">Davenport Downs, Channel Country · towers do not</div><div class="bignum">58</div><p>hectares per AE. 26,000 AE on 1.5 million ha: far too thinly stocked for towers.</p></div>
+</div><div class="so"><b>So</b><span>Year-one revenue comes from tower country. The northern herds are signed and ready for the satellite launch.</span></div></section>
+<section class="card wide" aria-label="Accounts I go after first">
+    <h2>Who I go after first, and why (my draft ranking)</h2>
+    <p class="lede">Bars show head on stations that pass my tower test, from published figures. Dashed means no figures to test yet.</p>
+    <div class="acct"><div><b>Hughes</b><br>Family owners</div><div><span class="chip">Towers now</span></div><div><div class="abar" style="width:100%"></div><div class="anum">about 106,000 on 3 stations</div></div><div>One decision-maker. New owner of Millungera and Taylors Plains. Wagyu, so more value per head.</div></div>
+    <div class="acct"><div><b>Paraway</b><br>CEO plus Macquarie</div><div><span class="chip">Towers now</span></div><div><div class="abar" style="width:95%"></div><div class="anum">100,800 AE on 4 stations</div></div><div>Public methane pledge for 2030. Malvern Hills is in Champion Station’s district. Risk: ownership sale unconfirmed.</div></div>
+    <div class="acct"><div><b>NAPCo</b><br>Board; QIC about 80%</div><div><span class="chip">Towers now</span></div><div><div class="abar" style="width:34%"></div><div class="anum">36,200 AE on 4 stations</div></div><div>A NAPCo manager attended the Champion field day. Carbon neutral beef brand to protect.</div></div>
+    <div class="acct"><div><b>CPC</b><br>CEO; UK-backed owner</div><div><span class="chip">Towers now</span></div><div><div class="abar" style="width:29%"></div><div class="anum">31,000 on Isis Downs</div></div><div>Isis Downs is central-west country like Champion. Most active station buyer of 2025–26.</div></div>
+    <div class="acct"><div><b>Camm</b><br>Family; CEO-led</div><div><span class="chip">Towers now</span></div><div><div class="abar" style="width:4%"></div><div class="anum">4,500 AE on Myra; 32,600 head just outside the test</div></div><div>Clermont backgrounding hub, where the payback case is strongest.</div></div>
+    <div class="acct"><div><b>AACo</b><br>Listed board</div><div><span class="chip next">Next</span></div><div><div class="abar" style="width:22%"></div><div class="anum">about 23,000 on Wondoola</div></div><div>Investor in the research centre that uses Champion as a demonstration site. Slower process.</div></div>
+    <div class="acct"><div><b>Hewitt, Stanbroke, ACC</b><br>Founder and family led</div><div><span class="chip next">Next: discovery</span></div><div><div class="abar none"></div><div class="anum">no per-station figures published</div></div><div>Large Queensland herds I cannot test from public data. Hewitt’s Ben Hewitt spoke at the Champion field day.</div></div>
+    <div class="acct"><div><b>MDH, Kidman, Appleton, Brook</b><br>Mostly family</div><div><span class="chip sat">Satellite pipeline</span></div><div><div class="abar none"></div><div class="anum">39 to 73 ha per head: towers do not fit</div></div><div>Build the relationship now and pre-sign for the satellite launch.</div></div>
+    <div class="acct"><div><b>Russell Pastoral, Aminya</b><br>Existing customers</div><div><span class="chip ref">References</span></div><div><div class="abar none"></div><div class="anum">Champion Station; satellite early adopter</div></div><div>Site visits and introductions for every account above.</div></div>
+  </section>
+<div class="chapter" id="engine"><div class="num">4 · The sales engine</div><h2>What has to be true: meetings, pilots, rollouts.</h2></div>
+<div class="presets">Scenarios (my assumptions):
+    <button data-preset="brief">Brief as given</button>
+    <button data-preset="big">Go big</button>
+    <button data-preset="sat">Satellite early</button>
+  </div>
+<div class="grid">
+    <div>
+      <section class="card" aria-label="Price and deal size">
+        <h2>1 · Price and deal size</h2>
+        <div class="field"><label for="target">Revenue target <output id="o_target"></output></label><input id="target" type="range" min="1" max="10" step="0.5" value="5"><p class="hint">Case brief: about $5M from corporate beef accounts.</p></div>
+        <div class="field"><label for="price">List price per cow per year <output id="o_price"></output></label><input id="price" type="range" min="60" max="140" step="1" value="114"><p class="hint">Case brief: $114. Producers at Champion Station reported about $96 (Beef Central, Jul 2026).</p></div>
+        <div class="field"><label for="disc">Enterprise discount <output id="o_disc"></output></label><input id="disc" type="range" min="0" max="40" step="1" value="0"><p class="hint assume">Assumption: 0% to start.</p></div>
+        <div class="field"><label for="roll">Collars per customer after rollout <output id="o_roll"></output></label><input id="roll" type="range" min="2000" max="20000" step="500" value="8000"><p class="hint assume">Assumption: 7,000 to 9,000, so 5 to 6 customers reach the target.</p></div>
+        <div class="field"><label for="pilot">Pilot size (head) <output id="o_pilot"></output></label><input id="pilot" type="range" min="500" max="5000" step="250" value="1000"><p class="hint">Champion Station began with about 1,000 of 5,000 cows.</p></div>
+      </section>
+      <section class="card" aria-label="Pipeline and timing">
+        <h2>2 · Pipeline and timing</h2>
+        <div class="field"><label for="win">CEO discovery meetings that become a pilot <output id="o_win"></output></label><input id="win" type="range" min="5" max="60" step="5" value="25"><p class="hint assume">Assumption: 25%. Not sourced.</p></div>
+        <div class="field"><label for="conv">Pilots that roll out <output id="o_conv"></output></label><input id="conv" type="range" min="10" max="100" step="5" value="50"><p class="hint assume">Assumption: 50%. Depends on the rollout terms agreed before the pilot.</p></div>
+        <div class="field"><label for="start">Average month a pilot starts <output id="o_start"></output></label><input id="start" type="range" min="1" max="10" step="1" value="4"><p class="hint assume">Assumption: month 4, after a quarter on the road.</p></div>
+        <div class="field"><label for="gap">Months from pilot start to rollout <output id="o_gap"></output></label><input id="gap" type="range" min="1" max="10" step="1" value="4"><p class="hint assume">Assumption: 4 months. One muster cycle may be longer.</p></div>
+      </section>
+      <section class="card" aria-label="Towers and satellite">
+        <h2>3 · Towers now, satellite next</h2>
+        <div class="field"><label for="towers">Towers per pilot <output id="o_towers"></output></label><input id="towers" type="range" min="1" max="25" step="1" value="2"><p class="hint">Champion: 2 towers cover about 18,000 ha, about $5,000 each (producer-reported).</p></div>
+        <div class="check"><input id="free" type="checkbox" checked><label for="free">Go big: Halter pays for pilot towers</label></div>
+        <div class="field" style="margin-top:15px"><label for="sat">Northern accounts pre-signed for satellite <output id="o_sat"></output></label><input id="sat" type="range" min="0" max="6" step="1" value="2"><p class="hint assume">Assumption: 2 accounts whose stations fail the tower test, signed to start at launch.</p></div>
+        <div class="field"><label for="launch">Satellite live in Australia in month <output id="o_launch"></output></label><input id="launch" type="range" min="1" max="13" step="1" value="9"><p class="hint assume">Assumption: month 9. No Australian date is public; 13 means after my first year.</p></div>
+      </section>
+    </div>
+    <div>
+      <section class="card" aria-label="What it takes" aria-live="polite">
+        <h2>What it takes on tower country</h2>
+        <div class="kpis">
+          <div class="kpi"><div class="n" id="k_head"></div><div class="l">head under collar</div></div>
+          <div class="kpi"><div class="n" id="k_cust"></div><div class="l">customers rolled out</div></div>
+          <div class="kpi"><div class="n" id="k_pilots"></div><div class="l">pilots to start</div></div>
+          <div class="kpi"><div class="n" id="k_meet"></div><div class="l">CEO discovery meetings</div></div>
+        </div>
+        <div style="margin-top:16px">
+          <div class="frow"><span>CEO meetings (HILUX)</span><div><div class="fbar" id="b_meet"></div></div><span class="fnum" id="f_meet"></span></div>
+          <div class="frow"><span>Pilots</span><div><div class="fbar" id="b_pilots"></div></div><span class="fnum" id="f_pilots"></span></div>
+          <div class="frow"><span>Rollouts</span><div><div class="fbar" id="b_cust"></div></div><span class="fnum" id="f_cust"></span></div>
+        </div>
+        <div class="verdict" id="v_market"></div>
+        <div class="verdict" id="v_range"></div>
+      </section>
+      <section class="card" aria-label="Revenue in year one" aria-live="polite">
+        <h2>Year one: contracted versus received</h2>
+        <div class="two">
+          <div class="kpi"><div class="n" id="k_con"></div><div class="l">contracted annual revenue at month 12</div><div class="meter"><div id="m_con"></div></div></div>
+          <div class="kpi"><div class="n" id="k_rec"></div><div class="l">received inside the 12 months</div><div class="meter"><div id="m_rec"></div></div></div>
+        </div>
+        <div class="verdict" id="v_time"></div>
+        <div class="verdict" id="v_sat"></div>
+        <div class="verdict" id="v_tower"></div>
+        <div class="verdict warn" id="v_stall"></div>
+      </section>
+      <section class="card" aria-label="Questions for Hamish">
+        <h2>What I’d like corrected</h2>
+        <ul class="ask">
+          <li>Does $5M mean contracted annual revenue at month 12, or cash received in the year?</li>
+          <li>What share of enterprise pilots have rolled out so far, and how long did it take?</li>
+          <li>What is the real range of a tower on flat Gulf country?</li>
+          <li>What is the largest herd one customer has under collar in Australia today?</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  
+<section class="card wide" aria-label="How I build the pipeline">
+    <h2>How I build the pipeline</h2>
+    <p class="lede">Targeted, not spray and pray: three routes into each named account, worked at the same time.</p>
+    <div class="routes">
+      <div class="route"><h3>1 · Warm introductions</h3><p class="why">People these owners already listen to.</p><ul><li>Existing customers: a day at Champion Station</li><li>Producers I know, and who they know</li><li>Lenders, advisers and stock agents</li><li>Halter territory managers</li></ul></div>
+      <div class="route"><h3>2 · In the room</h3><p class="why">Events are few, so each one is planned by account.</p><ul><li>Field days and industry events</li><li>Research partners and universities</li><li>Industry bodies: AgForce, Cattle Australia, MLA</li><li>Dinners, beers and handshakes on site</li></ul></div>
+      <div class="route"><h3>3 · Direct outbound</h3><p class="why">Calls, email and LinkedIn to named people, with a reason to talk.</p><ul><li>Station managers first, for the qualification call</li><li>Then the CEO, with their manager’s numbers</li><li>Sustainability and natural capital leads</li><li>New owners inside their first 100 days</li></ul></div>
+    </div>
+    <div class="events"><div class="ev"><b>16–17 Feb 2027</b> · evokeAG, Adelaide</div><div class="ev"><b>2–8 May 2027</b> · Beef Australia, Rockhampton</div><div class="ev"><b>17–19 Jun 2027</b> · Ag-Grow, Emerald</div><div class="ev"><b>Nov 2027</b> · MLA updates (date not announced)</div></div>
+  </section>
+<div class="chapter" id="process"><div class="num">5 · Sales process</div><h2>One process, from the station manager to the board.</h2></div>
+<section class="card wide" aria-label="Sales process">
+    <h2>Every meeting runs on HILUX</h2>
+    <div class="hilux">
+      <div class="hl"><div class="L">H</div><h3>High-level context</h3><p>Rapport, frame the meeting, the business before the stations.</p></div>
+      <div class="hl"><div class="L">I</div><h3>Investigate</h3><p>The problems, in their words and their numbers.</p></div>
+      <div class="hl"><div class="L">L</div><h3>Likely outcome</h3><p>What it costs if nothing changes.</p></div>
+      <div class="hl"><div class="L">U</div><h3>Unleash Halter</h3><p>Only what fixes what they said.</p></div>
+      <div class="hl"><div class="L">X</div><h3>Exit and earn</h3><p>A dated next step, every time.</p></div>
+    </div>
+  </section>
+<section class="card wide" aria-label="Pilot terms">
+    <h2>Agreed before a pilot starts, so it becomes a rollout (first draft)</h2>
+    <p class="lede">A pilot with no agreed finish line stays a pilot. These are my draft terms to test with Hamish.</p>
+    <div class="terms">
+      <div class="term"><div class="k">Measure</div><h3>A baseline and three numbers</h3><p>Labour hours, mustering cost and stocking on the pilot block, recorded before collars go on.</p></div>
+      <div class="term"><div class="k">Trigger</div><h3>What result means “roll out”</h3><p>The customer names the result that would justify expansion, in writing, before day one.</p></div>
+      <div class="term"><div class="k">Schedule</div><h3>Stations two and three named</h3><p>The next stations and dates are agreed up front, subject to the trigger being met.</p></div>
+      <div class="term"><div class="k">Price</div><h3>Rollout price set now</h3><p>No second negotiation after the pilot. Free pilot towers are tied to this.</p></div>
+      <div class="term"><div class="k">People</div><h3>One owner on each side</h3><p>A station manager who runs it daily and an executive who takes the result to the board.</p></div>
+      <div class="term"><div class="k">Date</div><h3>A review meeting in the diary</h3><p>Booked with the decision-maker for the end of the pilot, before the pilot begins.</p></div>
+    </div>
+  </section>
+<div class="chapter" id="gobig"><div class="num">6 · Go big</div><h2>Three changes I would ask Halter for.</h2></div>
+<section class="card"><div class="facts">
+  <div class="fact"><div class="k">Pricing</div><h3>Free pilot towers, for rollout terms up front</h3><p>About $10,000 of towers against $114,000 a year for 1,000 collars. The customer commits to the rollout trigger before day one.</p></div>
+  <div class="fact"><div class="k">Product</div><h3>A satellite pre-sign for the north</h3><p>Northern owners sign now and collars ship at launch. Year two opens with herd already committed.</p></div>
+  <div class="fact"><div class="k">Headcount</div><h3>One person who owns pilot success</h3><p>On the stations making each pilot hit its trigger, so I stay in front of the next CEO.</p></div>
+</div><div class="so"><b>So</b><span>Each one trades something small from Halter for a commitment from the customer.</span></div></section>
+<div class="chapter" id="year"><div class="num">7 · Twelve months</div><h2>On the road first. Pilots by month four. Rollouts by month eight.</h2></div>
+<section class="card wide" aria-label="Twelve month plan">
+    <h2>Four phases</h2>
+    <div class="phases">
+      <div class="phase"><div class="m">Months 1–3</div><h3>On the road</h3><ul><li>Meet every tower-ready group</li><li>Qualification calls with station managers</li><li>First CEO discovery meetings</li></ul></div>
+      <div class="phase"><div class="m">Months 3–6</div><h3>Pilots start</h3><ul><li>Pilot one block per account</li><li>Rollout terms agreed before day one</li><li>Baseline labour and mustering costs</li></ul></div>
+      <div class="phase"><div class="m">Months 6–10</div><h3>Rollouts</h3><ul><li>Pilot results to the board or owner</li><li>Expand station by station</li><li>Each customer hosts the next visit</li></ul></div>
+      <div class="phase"><div class="m">All year</div><h3>Ready for satellite</h3><ul><li>Northern accounts mapped and met</li><li>Pre-sign so collars ship at launch</li><li>Year two opens with signed herd</li></ul></div>
+    </div>
+  </section>
+<section class="card"><div class="facts" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+  <div class="fact"><h3>What could stop it</h3><p>Rollouts taking longer than one muster cycle. Satellite arriving late. An owner changing mid-deal.</p></div>
+  <div class="fact"><h3>What I need from Halter</h3><p>Real pilot and rollout rates, tower range on flat country, and reference visits at Champion Station.</p></div>
+</div></section>
+<footer>Tower-ready means at least one station at about 12 ha per head or fewer, which is Champion Station’s density. From public figures I count about 10 Queensland owner groups that pass, including NAPCo, Paraway, Hughes, CPC, AACo and Camm. Figures are mostly carrying capacity, and some are from 2017 to 2019. Tower cost, pilot size and the $96 price are producer-reported, not Halter’s published numbers.</footer>
+</main>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var ids=['target','price','disc','roll','pilot','conv','win','towers','start','gap','sat','launch'];
+  var fmt=function(n){return Math.round(n).toLocaleString('en-AU');};
+  var money=function(n){return '$'+fmt(n);};
+  var mil=function(n){return '$'+(n/1e6).toFixed(2)+'M';};
+  function calc(){
+    var target=+$('target').value*1e6, price=+$('price').value, disc=+$('disc').value/100,
+        roll=+$('roll').value, pilot=+$('pilot').value, conv=+$('conv').value/100,
+        win=+$('win').value/100, towers=+$('towers').value, free=$('free').checked,
+        s=+$('start').value, g=+$('gap').value, nSat=+$('sat').value, L=+$('launch').value;
+    var net=price*(1-disc);
+    var head=target/net;
+    var cust=Math.ceil(head/roll);
+    var pilots=Math.ceil(cust/conv);
+    var meet=Math.ceil(pilots/win);
+    var r=s+g, inYear=r<=12, custIn=inYear?cust:0;
+    var contracted=custIn*roll*net+(pilots-custIn)*pilot*net;
+    var received=custIn*(pilot*net*g/12+roll*net*(12-r)/12)+(pilots-custIn)*pilot*net*(12-s)/12;
+    var satCon=0, satRec=0;
+    if(L<=12){ satCon=nSat*roll*net; satRec=nSat*roll*net*(12-L)/12; }
+    contracted+=satCon; received+=satRec;
+    $('o_target').textContent='$'+(target/1e6).toFixed(1)+'M';
+    $('o_price').textContent='$'+price;
+    $('o_disc').textContent=Math.round(disc*100)+'% (net $'+net.toFixed(0)+')';
+    $('o_roll').textContent=fmt(roll);
+    $('o_pilot').textContent=fmt(pilot);
+    $('o_conv').textContent=Math.round(conv*100)+'%';
+    $('o_win').textContent=Math.round(win*100)+'%';
+    $('o_towers').textContent=towers;
+    $('o_start').textContent='month '+s;
+    $('o_gap').textContent=g+(g===1?' month':' months');
+    $('o_sat').textContent=nSat;
+    $('o_launch').textContent=L>12?'after year one':'month '+L;
+    $('k_head').textContent=fmt(head);
+    $('k_cust').textContent=cust;
+    $('k_pilots').textContent=pilots;
+    $('k_meet').textContent=meet;
+    $('f_meet').textContent=meet; $('f_pilots').textContent=pilots; $('f_cust').textContent=cust;
+    $('b_meet').style.width='100%';
+    $('b_pilots').style.width=Math.max(2,pilots/meet*100)+'%';
+    $('b_cust').style.width=Math.max(2,cust/meet*100)+'%';
+    var vm=$('v_market');
+    if(pilots>10){vm.className='verdict warn';vm.textContent='Stretch: '+pilots+' pilots is more than the roughly 10 Queensland groups I can show are tower-ready. I need a higher rollout rate, bigger rollouts, or satellite accounts.';}
+    else{vm.className='verdict';vm.textContent=pilots+' pilots fits inside the roughly 10 Queensland groups with tower-ready stations.';}
+    var lo=Math.ceil(Math.ceil(cust/Math.min(1,conv+0.1))/Math.min(1,win+0.1)), hi=Math.ceil(Math.ceil(cust/Math.max(0.05,conv-0.1))/Math.max(0.05,win-0.1));
+    $('v_range').className='verdict';
+    $('v_range').textContent='Both rates are my guesses. Ten points better or worse on each moves this to between '+lo+' and '+hi+' CEO meetings. Halter’s real rates go here.';
+    $('k_con').textContent=mil(contracted);
+    $('k_rec').textContent=mil(received);
+    $('m_con').style.width=Math.min(100,contracted/target*100)+'%';
+    $('m_rec').style.width=Math.min(100,received/target*100)+'%';
+    var vt=$('v_time');
+    if(!inYear){vt.className='verdict warn';vt.textContent='Rollouts land in month '+r+', after the year ends. On these timings no pilot converts inside 12 months.';}
+    else{vt.className='verdict'+(received<target*0.5?' warn':'');vt.textContent='Rollouts land in month '+r+'. Contracted reaches '+Math.round(contracted/target*100)+'% of target; cash received reaches '+Math.round(received/target*100)+'%. Which one the $5M means changes the plan.';}
+    var vsat=$('v_sat');
+    if(nSat===0){vsat.className='verdict';vsat.textContent='No satellite accounts counted. The north stays as pipeline for year two.';}
+    else if(L>12){vsat.className='verdict warn';vsat.textContent=nSat+' northern accounts pre-signed add nothing in year one if satellite arrives later, but open year two with '+mil(nSat*roll*net)+' ready to switch on.';}
+    else{vsat.className='verdict';vsat.textContent=nSat+' northern accounts pre-signed add '+mil(satCon)+' contracted and '+mil(satRec)+' received if satellite is live in month '+L+'. Every month earlier is worth '+money(nSat*roll*net/12)+'.';}
+    var towerCost=towers*5000, pilotRev=pilot*net;
+    $('v_tower').className='verdict';
+    $('v_tower').textContent=(free?'Free pilot towers cost Halter ':'Towers cost each customer ')+money(towerCost)+' per pilot, '+money(towerCost*pilots)+' across '+pilots+' pilots: '+(towerCost/pilotRev*100).toFixed(0)+'% of one pilot’s first-year revenue ('+money(pilotRev)+').';
+    $('v_stall').textContent='If no pilot rolled out, '+pilots+' pilots would be worth only '+money(pilots*pilot*net)+' a year. The rollout terms agreed before each pilot starts are what make the number.';
+  }
+  var presets={
+    brief:{target:5,price:114,disc:0,roll:8000,pilot:1000,win:25,conv:50,start:4,gap:4,towers:2,sat:0,launch:13,free:false},
+    big:{target:5,price:114,disc:10,roll:8000,pilot:1000,win:25,conv:65,start:3,gap:4,towers:2,sat:2,launch:9,free:true},
+    sat:{target:5,price:114,disc:0,roll:8000,pilot:1000,win:25,conv:50,start:4,gap:4,towers:2,sat:3,launch:6,free:true}
+  };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-preset]'),function(b){
+    b.addEventListener('click',function(){var p=presets[b.getAttribute('data-preset')];ids.forEach(function(id){$(id).value=p[id];});$('free').checked=p.free;calc();});
+  });
+  var tabs=document.querySelectorAll('[data-go]');
+  Array.prototype.forEach.call(tabs,function(t){
+    t.addEventListener('click',function(){
+      var go=t.getAttribute('data-go');
+      Array.prototype.forEach.call(tabs,function(x){x.setAttribute('aria-selected',x===t?'true':'false');});
+      Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'),function(el){el.hidden=el.getAttribute('data-tab')!==go;});
+    });
+  });
+  ids.forEach(function(id){$(id).addEventListener('input',calc);});
+  $('free').addEventListener('change',calc);
+  calc();
+})();
+</script>
+</body>
+</html>
